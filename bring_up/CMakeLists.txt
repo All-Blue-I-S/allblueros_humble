@@ -33,10 +33,6 @@ find_package(rosidl_default_generators REQUIRED)
 # Custom interfaces
 # ============================================================
 
-rosidl_generate_interfaces(${PROJECT_NAME}
-  "srv/SetTrackingMode.srv"
-)
-
 # ============================================================
 # C++ nodes
 # ============================================================
@@ -63,11 +59,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 # ============================================================
 
 install(
-  PROGRAMS
-    scripts/thruster_allocator.py
-    scripts/visual_servoing_controller.py
-    scripts/pd_trajectory_controller.py
-  DESTINATION lib/${PROJECT_NAME}
+  DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}
 )
 
 # ============================================================
