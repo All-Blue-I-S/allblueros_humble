@@ -56,6 +56,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 
 install(
   PROGRAMS
+    src/detection.py
+    src/anotation.py
     src/identifica_cor.py
     src/yolo_detector.py
   DESTINATION lib/${PROJECT_NAME}
@@ -64,6 +66,7 @@ install(
   FILES
   src/ffc_rs_26_det_only.pt
   src/yolo26n.pt
+  src/best.pt
   DESTINATION lib/${PROJECT_NAME}
 )
 # ============================================================

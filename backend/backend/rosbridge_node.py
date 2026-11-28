@@ -26,9 +26,13 @@ class RosbridgeNode(Node):
             Float32, "/mavros/imu/temperature_imu", self.temperature_cb, 10
         )
         self.create_subscription(Float32, "/mavros/battery", self.battery_cb, 10)
-        self.create_subscription(Imu, "/mavros/imu/data", self.imu_cb, 10)
+        # self.create_subscription(Imu, "/mavros/imu/data", self.imu_cb, 10)
+        self.create_subscription(Imu, "/vehicle/imu", self.imu_cb, 10)
+        # self.create_subscription(
+        #     NavSatFix, "/mavros/global_position/global", self.gps_cb, 10
+        # )
         self.create_subscription(
-            NavSatFix, "/mavros/global_position/global", self.gps_cb, 10
+            NavSatFix, "/vehicle/odometry", self.gps_cb, 10
         )
         self.gui_pub = self.create_publisher(String, "/rov/gui_data", 10)
 

@@ -4,12 +4,22 @@
   <!-- Controle -->
   <include
     file="$(find-pkg-share backend)/launch/rov.launch.py"/>
-  <node
-    pkg="auv_estimation"
-    exec="yolo_detector.py"
-    name="visual_servoing_controller"
-    output="screen">
-  </node>
+
+
+    <node
+        pkg="auv_estimation"
+        exec="detection.py"
+        name="detection"
+        output="screen"
+    />
+
+    <!-- Nó responsável pela anotação das imagens -->
+    <node
+        pkg="auv_estimation"
+        exec="anotation.py"
+        name="image_annotator"
+        output="screen"
+    />
 
   <node pkg="ros_tcp_endpoint" exec="default_server_endpoint" name="unity_node"></node>
 
