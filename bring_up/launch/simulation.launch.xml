@@ -5,13 +5,27 @@
   <include
     file="$(find-pkg-share backend)/launch/rov.launch.py"/>
 
+
     <node
-    pkg="auv_estimation"
-    exec="yolo_detector.py"
-    name="visual_servoing_controller"
-    output="screen">
+        pkg="auv_estimation"
+        exec="detection.py"
+        name="detection"
+        output="screen"
+    />
 
-</node>
+    <!-- Nó responsável pela anotação das imagens -->
+    <node
+        pkg="auv_estimation"
+        exec="anotation.py"
+        name="image_annotator"
+        output="screen"
+    />
 
+  <node pkg="ros_tcp_endpoint" exec="default_server_endpoint" name="unity_node"></node>
+
+  <include file="$(find-pkg-share auv_sim)/launch/sim.launch.py">
+  <arg name="world" value="oceanfloor_shipwreck"/>
+  <arg name="vehicle" value="peixonauta"/>
+  </include>
 
 </launch>
